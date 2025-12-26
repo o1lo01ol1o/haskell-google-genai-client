@@ -8,6 +8,17 @@
     # has only one.
     # See https://github.com/srid/haskell-flake/blob/master/example/flake.nix
     haskellProjects.default = {
+      # GHC 9.8.4 has been observed failing to build a working dev shell on
+      # aarch64-darwin in some nixpkgs snapshots (missing lib dir in ghcWithPackages).
+      # Pin to a known-good compiler via a pinned haskell package set.
+      #
+      # If this attr doesn't exist in your pinned nixpkgs, it will fall back to
+      # the default `pkgs.haskellPackages`.
+      basePackages =
+        if pkgs.haskell.packages ? ghc982
+        then pkgs.haskell.packages.ghc982
+        else pkgs.haskellPackages;
+
       # To avoid unnecessary rebuilds, we filter projectRoot:
       # https://community.flake.parts/haskell-flake/local#rebuild
       projectRoot = builtins.toString (lib.fileset.toSource {

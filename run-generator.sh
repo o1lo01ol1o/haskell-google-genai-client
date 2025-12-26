@@ -1,5 +1,5 @@
 openapi-generator-cli generate \
-  --input-spec genai_openapi.json \
+  --input-spec openapi.yaml \
   --generator-name haskell-http-client \
   --type-mappings AnyType=String \
   -p baseModule=GenAI.Client \

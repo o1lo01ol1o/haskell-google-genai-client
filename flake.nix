@@ -8,6 +8,13 @@
     haskell-flake.url = "github:srid/haskell-flake";
     fourmolu-nix.url = "github:jedimahdi/fourmolu-nix";
 
+    # Used to generate an OpenAPI spec from Google Discovery documents.
+    # NOTE: Despite the prompt, this repo currently contains a Node.js CLI.
+    google-discovery-to-openapi = {
+      url = "github:stackql/google-discovery-to-openapi";
+      flake = false;
+    };
+
     git-hooks.url = "github:cachix/git-hooks.nix";
     git-hooks.flake = false;
   };

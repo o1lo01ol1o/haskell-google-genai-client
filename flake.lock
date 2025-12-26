@@ -51,6 +51,22 @@
         "type": "github"
       }
     },
+    "google-discovery-to-openapi": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1766288959,
+        "narHash": "sha256-HVCoVlfs5LKGrOV8D3xSyH8FrJeG6aD3vEBNvIjeA5M=",
+        "owner": "stackql",
+        "repo": "google-discovery-to-openapi",
+        "rev": "809d826218afa81f6890f2538767487c5fb7af5e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "stackql",
+        "repo": "google-discovery-to-openapi",
+        "type": "github"
+      }
+    },
     "haskell-flake": {
       "locked": {
         "lastModified": 1748249016,
@@ -102,6 +118,7 @@
         "flake-parts": "flake-parts",
         "fourmolu-nix": "fourmolu-nix",
         "git-hooks": "git-hooks",
+        "google-discovery-to-openapi": "google-discovery-to-openapi",
         "haskell-flake": "haskell-flake",
         "nixos-unified": "nixos-unified",
         "nixpkgs": "nixpkgs"

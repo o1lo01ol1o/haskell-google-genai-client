@@ -66,12 +66,13 @@ library
     , unordered-containers  >=0.2     && <1
     , vector                >=0.12    && <0.14
 
-  other-modules:    Paths_haskell_google_genai_client
+  other-modules:
+    Paths_haskell_google_genai_client
+    GenAI.Client.API.ApiDefault
   autogen-modules:  Paths_haskell_google_genai_client
   exposed-modules:
     GenAI.Client
     GenAI.Client.API
-    GenAI.Client.API.Generativelanguage
     GenAI.Client.Client
     GenAI.Client.Core
     GenAI.Client.Logging
@@ -117,5 +118,23 @@ test-suite tests
     ApproxEq
     Instances
     PropMime
+
+  default-language: GHC2021
+
+test-suite live
+  type:             exitcode-stdio-1.0
+  main-is:          Live.hs
+  hs-source-dirs:   tests
+  ghc-options:      -Wall
+  build-depends:
+    , base
+    , bytestring
+    , case-insensitive
+    , haskell-google-genai-client
+    , hspec
+    , http-client
+    , http-client-tls
+    , http-types
+    , text
 
   default-language: GHC2021

@@ -31,3 +31,4 @@ git_push.sh
 stack.yaml
 README.md
 haskell-google-genai-client.cabal
+tests/Live.hs
