@@ -6,7 +6,7 @@
 module Main where
 
 import Data.Typeable (Proxy(..))
-import Test.Hspec
+import Test.Hspec hiding (Example)
 import Test.Hspec.QuickCheck
 
 import PropMime

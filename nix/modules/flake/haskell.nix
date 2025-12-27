@@ -25,9 +25,12 @@
         inherit root;
         fileset = lib.fileset.unions [
           (root + /lib)
+          (root + /tests)
           (root + /haskell-google-genai-client.cabal)
           (root + /LICENSE)
           (root + /README.md)
+          (root + /Setup.hs)
+          (root + /openapi.yaml)
         ];
       });
 
@@ -47,7 +50,8 @@
       # Add your package overrides here
       settings = {
         haskell-google-genai-client = {
-          stan = true;
+          # Disable Stan - the generated code triggers many warnings
+          stan = false;
           # haddock = false;
         };
         /*

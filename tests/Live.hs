@@ -24,7 +24,7 @@ import Text.Read (readMaybe)
 import Test.Hspec
 import Control.Monad (when)
 
-import GenAI.Client hiding (mkTextPrompt)
+import GenAI.Client hiding (mkTextPrompt, mimeType)
 
 apiKeyParam :: String -> (BC.ByteString, Maybe BC.ByteString)
 apiKeyParam key = ("key", Just (BC.pack key))
@@ -182,7 +182,12 @@ main = hspec $ do
                 mkPart
                   { partText =
                       Just
-                        "Identify the programming language whose logo is shown. This stylized lambda/equals logo is commonly used for a functional programming language. Reply with just the language name."
+                        (T.intercalate
+                          "\n"
+                          [ "You will be shown a programming language logo."
+                          , "Which language is it? Choose exactly one of: Haskell, OCaml, Scala, Rust."
+                          , "Reply with just the language name."
+                          ])
                   }
           let content = mkContent {contentRole = Just "user", contentParts = Just [imgPart, textPart]}
           let body =
@@ -219,4 +224,11 @@ main = hspec $ do
 
               if T.isInfixOf "haskell" combined
                 then pure ()
-                else expectationFailure ("Expected response to mention 'haskell', got: " <> T.unpack combined)
+                else
+                  expectationFailure
+                    ( "Expected response to mention 'haskell'.\n"
+                        <> "Combined: "
+                        <> T.unpack combined
+                        <> "\nParts: "
+                        <> show texts
+                    )
